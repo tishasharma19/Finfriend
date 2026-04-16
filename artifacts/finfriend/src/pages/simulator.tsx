@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "@/context/auth";
-import { Navbar } from "@/components/navbar";
+import { AppLayout } from "@/components/app-layout";
 import { TrendingUp, TrendingDown, Coins, AlertCircle, CheckCircle } from "lucide-react";
 
 const mockAssets = [
@@ -81,8 +81,8 @@ export default function Simulator() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] pb-24">
-      <div className="max-w-2xl mx-auto px-4 pt-6">
+    <AppLayout>
+      <div className="max-w-3xl mx-auto px-4 lg:px-8 pt-4 lg:pt-8">
         <h1 className="text-2xl font-bold text-[#2d1810] mb-1">Investment Simulator</h1>
         <p className="text-sm text-[#a08070] mb-5">Practice investing with FinCoins — no real money at risk</p>
 
@@ -203,7 +203,6 @@ export default function Simulator() {
           ))}
         </div>
       </div>
-      <Navbar />
-    </div>
+    </AppLayout>
   );
 }

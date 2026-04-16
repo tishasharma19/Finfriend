@@ -1,5 +1,5 @@
 import { useAuth } from "@/context/auth";
-import { Navbar } from "@/components/navbar";
+import { AppLayout } from "@/components/app-layout";
 import { Award, Download, Share2, Lock } from "lucide-react";
 
 const allBadges = [
@@ -25,8 +25,8 @@ export default function Badges() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] pb-24">
-      <div className="max-w-2xl mx-auto px-4 pt-6">
+    <AppLayout>
+      <div className="max-w-3xl mx-auto px-4 lg:px-8 pt-4 lg:pt-8">
         <h1 className="text-2xl font-bold text-[#2d1810] mb-1">Badges & Rewards</h1>
         <p className="text-sm text-[#a08070] mb-5">Collect badges as you learn and grow</p>
 
@@ -101,7 +101,6 @@ export default function Badges() {
           ))}
         </div>
       </div>
-      <Navbar />
-    </div>
+    </AppLayout>
   );
 }

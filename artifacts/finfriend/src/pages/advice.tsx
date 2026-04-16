@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navbar } from "@/components/navbar";
+import { AppLayout } from "@/components/app-layout";
 import { BookOpen, ExternalLink, CheckCircle, ChevronDown, ChevronUp } from "lucide-react";
 
 const articles = [
@@ -40,8 +40,8 @@ export default function Advice() {
   const filtered = articles.filter((a) => activeFilter === "All" || a.topic === activeFilter);
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] pb-24">
-      <div className="max-w-2xl mx-auto px-4 pt-6">
+    <AppLayout>
+      <div className="max-w-3xl mx-auto px-4 lg:px-8 pt-4 lg:pt-8">
         <h1 className="text-2xl font-bold text-[#2d1810] mb-1">Financial Advice Hub</h1>
         <p className="text-sm text-[#a08070] mb-5">Curated guidance from certified advisors</p>
 
@@ -153,7 +153,6 @@ export default function Advice() {
           )}
         </div>
       </div>
-      <Navbar />
-    </div>
+    </AppLayout>
   );
 }

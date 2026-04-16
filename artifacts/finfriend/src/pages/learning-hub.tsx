@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { lessons } from "@/data/curriculum";
-import { Navbar } from "@/components/navbar";
+import { AppLayout } from "@/components/app-layout";
 import { BookOpen, ChevronRight, CheckCircle } from "lucide-react";
 import { useAuth } from "@/context/auth";
 
@@ -11,8 +11,8 @@ export default function LearningHub() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] pb-24">
-      <div className="max-w-2xl mx-auto px-4 pt-6">
+    <AppLayout>
+      <div className="max-w-3xl mx-auto px-4 lg:px-8 pt-4 lg:pt-8">
         <div className="mb-6">
           <div className="flex items-center gap-3 mb-1">
             <div className="w-10 h-10 bg-[#654633] rounded-xl flex items-center justify-center">
@@ -108,7 +108,6 @@ export default function LearningHub() {
           })}
         </div>
       </div>
-      <Navbar />
-    </div>
+    </AppLayout>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navbar } from "@/components/navbar";
+import { AppLayout } from "@/components/app-layout";
 import { MapPin, Navigation, Search, Clock, Accessibility } from "lucide-react";
 
 const mockLocations = [
@@ -32,8 +32,8 @@ export default function FindATM() {
   const filters: Filter[] = ["All", "ATM", "Banks", "Women-Friendly", "Government"];
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] pb-24">
-      <div className="max-w-2xl mx-auto px-4 pt-6">
+    <AppLayout>
+      <div className="max-w-3xl mx-auto px-4 lg:px-8 pt-4 lg:pt-8">
         <h1 className="text-2xl font-bold text-[#2d1810] mb-1">Find Banks & ATMs</h1>
         <p className="text-sm text-[#a08070] mb-5">Locate financial services near you</p>
 
@@ -138,7 +138,6 @@ export default function FindATM() {
           )}
         </div>
       </div>
-      <Navbar />
-    </div>
+    </AppLayout>
   );
 }

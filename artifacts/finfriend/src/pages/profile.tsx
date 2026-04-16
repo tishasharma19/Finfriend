@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/context/auth";
-import { Navbar } from "@/components/navbar";
+import { AppLayout } from "@/components/app-layout";
 import { User, Bell, Accessibility, LogOut, ChevronRight, Edit2, Moon, Sun } from "lucide-react";
 
 export default function Profile() {
@@ -34,8 +34,8 @@ export default function Profile() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] pb-24">
-      <div className="max-w-2xl mx-auto px-4 pt-6">
+    <AppLayout>
+      <div className="max-w-2xl mx-auto px-4 lg:px-8 pt-4 lg:pt-8">
         <h1 className="text-2xl font-bold text-[#2d1810] mb-5">My Profile</h1>
 
         <div className="bg-white rounded-2xl border border-[#F8E5E5] shadow-sm p-5 mb-4">
@@ -188,7 +188,6 @@ export default function Profile() {
           Delete Account
         </button>
       </div>
-      <Navbar />
-    </div>
+    </AppLayout>
   );
 }

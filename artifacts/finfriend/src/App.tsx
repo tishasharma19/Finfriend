@@ -11,7 +11,7 @@ import Onboarding from "@/pages/onboarding";
 import Dashboard from "@/pages/dashboard";
 import LearningHub from "@/pages/learning-hub";
 import ModulePage from "@/pages/module-page";
-import QuizPage from "@/pages/quiz-page";
+import ModuleQuiz from "@/pages/module-quiz";
 import Simulator from "@/pages/simulator";
 import Badges from "@/pages/badges";
 import FindATM from "@/pages/find-atm";
@@ -40,8 +40,8 @@ function Router() {
       <Route path="/onboarding" component={() => user ? <Onboarding /> : <Redirect to="/login" />} />
       <Route path="/dashboard" component={() => <ProtectedRoute component={Dashboard} />} />
       <Route path="/learning-hub" component={() => <ProtectedRoute component={LearningHub} />} />
+      <Route path="/lesson/:lessonId/module/:moduleId/quiz" component={ModuleQuiz} />
       <Route path="/lesson/:lessonId/module/:moduleId" component={ModulePage} />
-      <Route path="/lesson/:lessonId/quiz" component={QuizPage} />
       <Route path="/simulator" component={() => <ProtectedRoute component={Simulator} />} />
       <Route path="/badges" component={() => <ProtectedRoute component={Badges} />} />
       <Route path="/find-atm" component={() => <ProtectedRoute component={FindATM} />} />

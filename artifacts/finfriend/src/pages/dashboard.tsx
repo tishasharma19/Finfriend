@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { useAuth } from "@/context/auth";
-import { Navbar } from "@/components/navbar";
+import { AppLayout } from "@/components/app-layout";
 import { Flame, TrendingUp, Coins, BookOpen, Award, ChevronRight, Zap, Star } from "lucide-react";
 import { lessons } from "@/data/curriculum";
 
@@ -20,8 +20,8 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] pb-24">
-      <div className="max-w-2xl mx-auto px-4 pt-6">
+    <AppLayout>
+      <div className="max-w-3xl mx-auto px-4 lg:px-8 pt-4 lg:pt-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <p className="text-xs text-[#a08070] font-medium">Good morning,</p>
@@ -143,7 +143,6 @@ export default function Dashboard() {
         </div>
 
       </div>
-      <Navbar />
-    </div>
+    </AppLayout>
   );
 }
