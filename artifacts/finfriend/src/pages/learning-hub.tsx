@@ -1,100 +1,114 @@
 import { Link } from "wouter";
 import { lessons } from "@/data/curriculum";
+import { Navbar } from "@/components/navbar";
 import { BookOpen, ChevronRight, CheckCircle } from "lucide-react";
+import { useAuth } from "@/context/auth";
 
-function LearningHub() {
+const lessonBgs = ["#FEDEE9", "#EAEAF4", "#F8E5E5"];
+const lessonAccents = ["#c04060", "#6060a0", "#654633"];
+
+export default function LearningHub() {
+  const { user } = useAuth();
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-green-50">
-      <div className="max-w-4xl mx-auto px-4 py-10">
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 bg-green-500 rounded-xl flex items-center justify-center">
-              <BookOpen className="w-5 h-5 text-white" />
+    <div className="min-h-screen bg-[#F5EFE6] pb-24">
+      <div className="max-w-2xl mx-auto px-4 pt-6">
+        <div className="mb-6">
+          <div className="flex items-center gap-3 mb-1">
+            <div className="w-10 h-10 bg-[#654633] rounded-xl flex items-center justify-center">
+              <BookOpen className="w-5 h-5 text-[#FAF5EE]" />
             </div>
-            <h1 className="text-3xl font-bold text-slate-800">Learning Hub</h1>
+            <h1 className="text-2xl font-bold text-[#2d1810]">Learning Hub</h1>
           </div>
-          <p className="text-slate-500 ml-13">
-            Master financial literacy step by step — watch videos, complete modules, then take a quiz.
+          <p className="text-sm text-[#a08070] ml-13">
+            Watch videos, complete modules, then ace the quiz.
           </p>
         </div>
 
         <div className="space-y-4">
-          {lessons.map((lesson, idx) => (
-            <div
-              key={lesson.id}
-              className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow"
-            >
-              <div className={`px-6 py-5 ${lesson.bgColor} border-b border-slate-100`}>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl">{lesson.icon}</span>
-                    <div>
-                      <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-0.5">
-                        Lesson {lesson.number}
+          {lessons.map((lesson, idx) => {
+            const completedMods = user ? lesson.modules.filter((m) => user.completedModules.includes(m.id)).length : 0;
+            return (
+              <div key={lesson.id} className="bg-white rounded-2xl border border-[#F8E5E5] shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+                <div className="px-5 py-4 border-b border-[#FAF5EE]" style={{ backgroundColor: lessonBgs[idx] + "90" }}>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <span className="text-3xl">{lesson.icon}</span>
+                      <div>
+                        <div className="text-[10px] font-bold uppercase tracking-wider mb-0.5" style={{ color: lessonAccents[idx] }}>
+                          Lesson {lesson.number}
+                        </div>
+                        <h2 className="text-base font-bold text-[#2d1810]">{lesson.title}</h2>
+                        <p className="text-xs text-[#a08070]">{lesson.subtitle}</p>
                       </div>
-                      <h2 className={`text-xl font-bold ${lesson.color}`}>{lesson.title}</h2>
-                      <p className="text-sm text-slate-500">{lesson.subtitle}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs font-semibold text-[#654633]">{completedMods}/{lesson.modules.length}</p>
+                      <p className="text-[10px] text-[#a08070]">modules</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs bg-white text-slate-600 rounded-full px-3 py-1 border border-slate-200 font-medium">
-                      {lesson.modules.length} Modules
-                    </span>
-                    <span className="text-xs bg-white text-slate-600 rounded-full px-3 py-1 border border-slate-200 font-medium">
-                      {lesson.quiz.length} Quiz Questions
-                    </span>
-                  </div>
+                  {user && completedMods > 0 && (
+                    <div className="mt-3">
+                      <div className="w-full h-1.5 bg-white/70 rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all"
+                          style={{ width: `${(completedMods / lesson.modules.length) * 100}%`, backgroundColor: lessonAccents[idx] }}
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
 
-              <div className="px-6 py-4">
-                <div className="grid gap-2">
-                  {lesson.modules.map((mod, mIdx) => (
-                    <Link
-                      key={mod.id}
-                      href={`/lesson/${lesson.id}/module/${mod.id}`}
-                    >
-                      <div className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 cursor-pointer group transition-colors border border-transparent hover:border-slate-100">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center text-sm font-bold text-slate-500 group-hover:bg-green-100 group-hover:text-green-700 transition-colors">
-                            {mIdx + 1}
+                <div className="px-5 py-3">
+                  <div className="grid gap-1.5">
+                    {lesson.modules.map((mod, mIdx) => {
+                      const done = user?.completedModules.includes(mod.id);
+                      return (
+                        <Link key={mod.id} href={`/lesson/${lesson.id}/module/${mod.id}`}>
+                          <div className="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#FAF5EE] cursor-pointer group transition-colors">
+                            <div className="flex items-center gap-2.5">
+                              <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${
+                                done ? "bg-[#654633] text-[#FAF5EE]" : "bg-[#FAF5EE] text-[#a08070] group-hover:bg-[#F8E5E5]"
+                              }`}>
+                                {done ? "✓" : mIdx + 1}
+                              </div>
+                              <div>
+                                <p className="text-xs font-semibold text-[#3d2010] group-hover:text-[#2d1810]">
+                                  {mod.title}
+                                </p>
+                                <p className="text-[10px] text-[#c0a090]">{mod.videos.length} videos</p>
+                              </div>
+                            </div>
+                            <ChevronRight className="w-3.5 h-3.5 text-[#c0a090] group-hover:text-[#654633] transition-colors" />
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-3 pt-3 border-t border-[#FAF5EE]">
+                    <Link href={`/lesson/${lesson.id}/quiz`}>
+                      <div className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer group transition-colors hover:bg-[#FAF5EE]" style={{ background: lessonBgs[idx] + "40" }}>
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ backgroundColor: lessonBgs[idx] }}>
+                            <CheckCircle className="w-3.5 h-3.5" style={{ color: lessonAccents[idx] }} />
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-slate-700 group-hover:text-slate-900">
-                              {mod.title}
-                            </p>
-                            <p className="text-xs text-slate-400">{mod.videos.length} videos</p>
+                            <p className="text-xs font-bold text-[#3d2010]">Take the Quiz</p>
+                            <p className="text-[10px] text-[#a08070]">{lesson.quiz.length} questions</p>
                           </div>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-slate-500 transition-colors" />
+                        <ChevronRight className="w-3.5 h-3.5 text-[#c0a090] group-hover:text-[#654633] transition-colors" />
                       </div>
                     </Link>
-                  ))}
-                </div>
-
-                <div className="mt-4 pt-4 border-t border-slate-100">
-                  <Link href={`/lesson/${lesson.id}/quiz`}>
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 cursor-pointer group transition-colors border border-amber-100">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center group-hover:bg-amber-200 transition-colors">
-                          <CheckCircle className="w-4 h-4 text-amber-600" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-semibold text-amber-800">Take the Quiz</p>
-                          <p className="text-xs text-amber-600">{lesson.quiz.length} questions to test your knowledge</p>
-                        </div>
-                      </div>
-                      <ChevronRight className="w-4 h-4 text-amber-300 group-hover:text-amber-500 transition-colors" />
-                    </div>
-                  </Link>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
+      <Navbar />
     </div>
   );
 }
-
-export default LearningHub;
