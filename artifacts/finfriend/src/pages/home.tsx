@@ -2,10 +2,23 @@ import { useLocation } from "wouter";
 import { ArrowRight, BookOpen, TrendingUp, Star, Zap, Users, Globe, Award, MapPin, Shield } from "lucide-react";
 
 const testimonials = [
-  { name: "Tanishka M.", location: "Rajasthan", quote: "FinFriend helped me save my first ₹10,000 in 3 months!", level: "Independent" },
-  { name: "Raashi B.", location: "Rajasthan", quote: "I finally understand how to budget with the 50/30/20 rule.", level: "Beginner" },
-  { name: "Jyoti T.", location: "Rajasthan", quote: "The mock investing simulator gave me confidence to start real investing.", level: "Confident" },
+  { name: "Tanishka M.", location: "Rajasthan", quote: "FinFriend helped me save my first ₹10,000 in 3 months!", level: "Independent", stars: 4.5 },
+  { name: "Raashi B.", location: "Rajasthan", quote: "I finally understand how to budget with the 50/30/20 rule.", level: "Beginner", stars: 4.0 },
+  { name: "Jyoti T.", location: "Rajasthan", quote: "The mock investing simulator gave me confidence to start real investing.", level: "Confident", stars: 5.0 },
 ];
+
+function renderStars(rating: number) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  const empty = 5 - full - (half ? 1 : 0);
+  return (
+    <>
+      {[...Array(full)].map((_, i) => <span key={`f${i}`} className="text-[#FFB98D] text-sm">★</span>)}
+      {half && <span key="h" className="text-sm" style={{ color: "#FFB98D", opacity: 0.5 }}>★</span>}
+      {[...Array(empty)].map((_, i) => <span key={`e${i}`} className="text-sm" style={{ color: "#e0c0a0" }}>★</span>)}
+    </>
+  );
+}
 
 const features = [
   { icon: "🔥", title: "Daily Streaks", desc: "Stay motivated with daily learning goals and streak rewards", bg: "#FEDEE9" },
@@ -139,7 +152,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-[#6a4a3a] text-sm italic leading-relaxed">"{t.quote}"</p>
-              <div className="flex mt-2">{[...Array(5)].map((_, si) => <span key={si} className="text-[#FFB98D] text-sm">★</span>)}</div>
+              <div className="flex mt-2">{renderStars(t.stars)}</div>
             </div>
           ))}
         </div>

@@ -3,13 +3,26 @@ import { useLocation } from "wouter";
 import { Star, ArrowLeft, Send } from "lucide-react";
 
 const testimonialData = [
-  { name: "Priya Mehta", location: "Rajasthan", quote: "I was completely clueless about money. FinFriend taught me to save ₹15,000 in just 4 months. The gamification keeps me coming back!", level: "Independent", age: "22–25" },
-  { name: "Swati B.", location: "Rajasthan", quote: "The budget module changed my life. I finally stopped living paycheck to paycheck after learning the 50/30/20 rule.", level: "Beginner", age: "26–35" },
-  { name: "Fatima Al-Rashid", location: "Rajasthan", quote: "As a housewife, I always depended on my husband for finances. FinFriend gave me the confidence to understand and manage our money.", level: "Confident", age: "36+" },
-  { name: "Sunita Rao", location: "Rajasthan", quote: "The investment simulator let me practice risk-free. Now I've made my first real SIP investment!", level: "Investor", age: "26–35" },
-  { name: "Prerna S.", location: "Rajasthan", quote: "Learning about emergency funds was eye-opening. I've now built a 2-month cushion for my family.", level: "Beginner", age: "18–25" },
-  { name: "Teena K.", location: "Rajasthan", quote: "Earning badges made learning fun. My daughter and I do the lessons together — it's become a family activity!", level: "Independent", age: "36+" },
+  { name: "Priya Mehta", location: "Rajasthan", quote: "I was completely clueless about money. FinFriend taught me to save ₹15,000 in just 4 months. The gamification keeps me coming back!", level: "Independent", age: "22–25", stars: 4.5 },
+  { name: "Swati B.", location: "Rajasthan", quote: "The budget module changed my life. I finally stopped living paycheck to paycheck after learning the 50/30/20 rule.", level: "Beginner", age: "26–35", stars: 4.0 },
+  { name: "Fatima Al-Rashid", location: "Rajasthan", quote: "As a housewife, I always depended on my husband for finances. FinFriend gave me the confidence to understand and manage our money.", level: "Confident", age: "36+", stars: 5.0 },
+  { name: "Sunita Rao", location: "Rajasthan", quote: "The investment simulator let me practice risk-free. Now I've made my first real SIP investment!", level: "Investor", age: "26–35", stars: 4.5 },
+  { name: "Prerna S.", location: "Rajasthan", quote: "Learning about emergency funds was eye-opening. I've now built a 2-month cushion for my family.", level: "Beginner", age: "18–25", stars: 3.5 },
+  { name: "Teena K.", location: "Rajasthan", quote: "Earning badges made learning fun. My daughter and I do the lessons together — it's become a family activity!", level: "Independent", age: "36+", stars: 4.0 },
 ];
+
+function renderStars(rating: number) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  const empty = 5 - full - (half ? 1 : 0);
+  return (
+    <>
+      {[...Array(full)].map((_, i) => <span key={`f${i}`} className="text-[#FFB98D] text-sm">★</span>)}
+      {half && <span key="h" className="text-sm" style={{ color: "#FFB98D", opacity: 0.5 }}>★</span>}
+      {[...Array(empty)].map((_, i) => <span key={`e${i}`} className="text-sm" style={{ color: "#e0c0a0" }}>★</span>)}
+    </>
+  );
+}
 
 const levelColors: Record<string, string> = {
   Beginner: "#FEDEE9",
@@ -88,11 +101,7 @@ export default function Testimonials() {
                 </span>
               </div>
               <p className="text-sm text-[#6a4a3a] italic leading-relaxed mb-3">"{t.quote}"</p>
-              <div className="flex">
-                {"★★★★★".split("").map((s, si) => (
-                  <span key={si} className="text-[#FFB98D] text-sm">{s}</span>
-                ))}
-              </div>
+              <div className="flex">{renderStars(t.stars)}</div>
             </div>
           ))}
           {filtered.length === 0 && (
