@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, TrendingUp, Star, Zap, Users, Globe, Award, MapPi
 
 const testimonials = [
   { name: "Tanishka M.", location: "Rajasthan", quote: "FinFriend helped me save my first ₹10,000 in 3 months!", level: "Independent", stars: 4.5 },
-  { name: "Raashi B.", location: "Rajasthan", quote: "I finally understand how to budget with the 50/30/20 rule.", level: "Beginner", stars: 4.0 },
+  { name: "Raashi B.", location: "Rajasthan", quote: "I finally understand how to budget with the 50/30/20 rule.", level: "Beginner", stars: 4.5 },
   { name: "Jyoti T.", location: "Rajasthan", quote: "The mock investing simulator gave me confidence to start real investing.", level: "Confident", stars: 5.0 },
 ];
 
