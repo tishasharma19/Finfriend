@@ -2,9 +2,9 @@ import { useLocation } from "wouter";
 import { ArrowRight, BookOpen, TrendingUp, Star, Zap, Users, Globe, Award, MapPin, Shield } from "lucide-react";
 
 const testimonials = [
-  { name: "Priya M.", location: "Mumbai", quote: "FinFriend helped me save my first ₹10,000 in 3 months!", level: "Independent" },
-  { name: "Aisha K.", location: "Nairobi", quote: "I finally understand how to budget with the 50/30/20 rule.", level: "Beginner" },
-  { name: "Fatima R.", location: "Dubai", quote: "The mock investing simulator gave me confidence to start real investing.", level: "Confident" },
+  { name: "Tanishka M.", location: "Rajasthan", quote: "FinFriend helped me save my first ₹10,000 in 3 months!", level: "Independent" },
+  { name: "Raashi B.", location: "Rajasthan", quote: "I finally understand how to budget with the 50/30/20 rule.", level: "Beginner" },
+  { name: "Jyoti T.", location: "Rajasthan", quote: "The mock investing simulator gave me confidence to start real investing.", level: "Confident" },
 ];
 
 const features = [
