@@ -38,7 +38,7 @@ export const lessons: Lesson[] = [
         title: "Basics of Money & History",
         videos: [
           { title: "The History of Money", url: "https://www.youtube.com/watch?v=PHe0bXAIuk0" },
-          { title: "What Is Money?", url: "https://www.youtube.com/watch?v=4XZIv4__8Yk" },
+          { title: "What Is Money? (TED-Ed)", url: "https://www.youtube.com/watch?v=XNu5ppFZbHo" },
         ],
         quiz: [
           {
@@ -63,7 +63,7 @@ export const lessons: Lesson[] = [
         title: "Income, Taxes & Net Worth",
         videos: [
           { title: "Understanding Your Income", url: "https://www.youtube.com/watch?v=A9Xq3FGjpZA" },
-          { title: "How Taxes Work", url: "https://www.youtube.com/watch?v=7_Agt7cHTPI" },
+          { title: "Taxes Explained (CrashCourse)", url: "https://www.youtube.com/watch?v=7Qtr_vA3Prw" },
         ],
         quiz: [
           {
@@ -88,7 +88,7 @@ export const lessons: Lesson[] = [
         title: "Debt & Credit",
         videos: [
           { title: "Good Debt vs Bad Debt", url: "https://www.youtube.com/watch?v=HWPJUZItq5Q" },
-          { title: "How Credit Scores Work", url: "https://www.youtube.com/watch?v=3-PT1n9nXkY" },
+          { title: "Banking & Credit Explained", url: "https://www.youtube.com/watch?v=fTTGALaRZoc" },
         ],
         quiz: [
           {
@@ -113,7 +113,7 @@ export const lessons: Lesson[] = [
         title: "Inflation & Money Psychology",
         videos: [
           { title: "What Is Inflation?", url: "https://www.youtube.com/watch?v=UMAELCrJxt0" },
-          { title: "The Psychology of Money", url: "https://www.youtube.com/watch?v=HvEUbFh2gqM" },
+          { title: "The Psychology Of Money (TEDx)", url: "https://www.youtube.com/watch?v=LhpDoU2IA2g" },
         ],
         quiz: [
           {
@@ -172,7 +172,7 @@ export const lessons: Lesson[] = [
         title: "Tracking Expenses",
         videos: [
           { title: "Track Your Spending", url: "https://www.youtube.com/watch?v=6mRbDEtDoyA" },
-          { title: "Stop Impulse Buying", url: "https://www.youtube.com/watch?v=lZaBSx1PaJo" },
+          { title: "3 Tricks to Control Spending (TED)", url: "https://www.youtube.com/watch?v=DOisAG9yoNk" },
         ],
         quiz: [
           {
@@ -222,7 +222,7 @@ export const lessons: Lesson[] = [
         title: "Banking & Automation",
         videos: [
           { title: "How Bank Accounts Work", url: "https://www.youtube.com/watch?v=JdUKhgW1gOo" },
-          { title: "Automate Your Savings", url: "https://www.youtube.com/watch?v=2p5xNI5bPnk" },
+          { title: "Mastering Money Management (TEDx)", url: "https://www.youtube.com/watch?v=0laavBo25ew" },
         ],
         quiz: [
           {
@@ -330,8 +330,8 @@ export const lessons: Lesson[] = [
         id: "l3-m4",
         title: "Retirement & Long-Term Wealth",
         videos: [
-          { title: "Retirement Accounts 101", url: "https://www.youtube.com/watch?v=Ywn5FCuKW6U" },
-          { title: "Building Long-Term Wealth", url: "https://www.youtube.com/watch?v=fVSKWYM0HhA" },
+          { title: "Path to Financial Independence (TEDx)", url: "https://www.youtube.com/watch?v=_-kUV9HMVMU" },
+          { title: "Why the Rich Get Richer (Kiyosaki TEDx)", url: "https://www.youtube.com/watch?v=abMQhaMdQu0" },
         ],
         quiz: [
           {

@@ -67,14 +67,14 @@ export function AppLayout({ children, noPadding }: Props) {
               const active = location === href || location.startsWith(href + "/");
               return (
                 <Link key={href} href={href}>
-                  <button className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  <div className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                     active
                       ? "bg-[#654633] text-[#FAF5EE]"
                       : "text-[#6a4a3a] hover:bg-[#F8E5E5] hover:text-[#2d1810]"
                   }`}>
                     <Icon className="w-4 h-4 shrink-0" />
                     {label}
-                  </button>
+                  </div>
                 </Link>
               );
             })}
