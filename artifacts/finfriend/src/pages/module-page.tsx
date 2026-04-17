@@ -1,4 +1,4 @@
-import { useParams, Link, useLocation } from "wouter";
+import { useParams, useLocation } from "wouter";
 import { lessons } from "@/data/curriculum";
 import { useAuth } from "@/context/auth";
 import { AppLayout } from "@/components/app-layout";
@@ -18,7 +18,7 @@ export default function ModulePage() {
   const lesson = lessons.find((l) => l.id === lessonId);
   if (!lesson) return (
     <div className="min-h-screen flex items-center justify-center bg-[#F5EFE6]">
-      <Link href="/learning-hub"><span className="text-[#654633] underline cursor-pointer">Back to Learning Hub</span></Link>
+      <button onClick={() => navigate("/learning-hub")} className="text-[#654633] underline cursor-pointer">Back to Learning Hub</button>
     </div>
   );
 
@@ -26,7 +26,7 @@ export default function ModulePage() {
   const mod = lesson.modules[moduleIdx];
   if (!mod) return (
     <div className="min-h-screen flex items-center justify-center bg-[#F5EFE6]">
-      <Link href="/learning-hub"><span className="text-[#654633] underline cursor-pointer">Back</span></Link>
+      <button onClick={() => navigate("/learning-hub")} className="text-[#654633] underline cursor-pointer">Back</button>
     </div>
   );
 
@@ -44,11 +44,12 @@ export default function ModulePage() {
   return (
     <AppLayout>
       <div className="max-w-3xl mx-auto px-4 lg:px-8 pt-4 lg:pt-8">
-        <Link href="/learning-hub">
-          <button className="flex items-center gap-2 text-sm text-[#a08070] hover:text-[#654633] transition-colors mb-4">
-            <ArrowLeft className="w-4 h-4" /> Learning Hub
-          </button>
-        </Link>
+        <button
+          onClick={() => navigate("/learning-hub")}
+          className="flex items-center gap-2 text-sm text-[#a08070] hover:text-[#654633] transition-colors mb-4"
+        >
+          <ArrowLeft className="w-4 h-4" /> Learning Hub
+        </button>
 
         <div className="flex items-center gap-2 text-xs text-[#a08070] mb-1">
           <span className="font-semibold text-[#654633]">{lesson.icon} {lesson.title}</span>
@@ -147,17 +148,19 @@ export default function ModulePage() {
 
         <div className="flex items-center justify-between pb-8">
           {prevModule ? (
-            <Link href={`/lesson/${lessonId}/module/${prevModule.id}`}>
-              <button className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#F8E5E5] bg-white text-[#654633] text-xs font-semibold hover:bg-[#FAF5EE] transition-colors">
-                <ArrowLeft className="w-3.5 h-3.5" /> Previous Module
-              </button>
-            </Link>
+            <button
+              onClick={() => navigate(`/lesson/${lessonId}/module/${prevModule.id}`)}
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#F8E5E5] bg-white text-[#654633] text-xs font-semibold hover:bg-[#FAF5EE] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" /> Previous Module
+            </button>
           ) : (
-            <Link href="/learning-hub">
-              <button className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#F8E5E5] bg-white text-[#a08070] text-xs font-medium hover:bg-[#FAF5EE] transition-colors">
-                <ArrowLeft className="w-3.5 h-3.5" /> All Lessons
-              </button>
-            </Link>
+            <button
+              onClick={() => navigate("/learning-hub")}
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#F8E5E5] bg-white text-[#a08070] text-xs font-medium hover:bg-[#FAF5EE] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" /> All Lessons
+            </button>
           )}
         </div>
       </div>

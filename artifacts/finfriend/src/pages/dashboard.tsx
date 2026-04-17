@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 import { useAuth } from "@/context/auth";
 import { AppLayout } from "@/components/app-layout";
 import { Flame, TrendingUp, Coins, BookOpen, Award, ChevronRight, Zap, Star } from "lucide-react";
@@ -6,6 +6,7 @@ import { lessons } from "@/data/curriculum";
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const [, navigate] = useLocation();
   if (!user) return null;
 
   const completedCount = user.completedModules.length;
@@ -86,9 +87,9 @@ export default function Dashboard() {
           <div className="bg-white rounded-2xl p-4 border border-[#F8E5E5] shadow-sm mb-5">
             <div className="flex items-center justify-between mb-3">
               <p className="text-sm font-bold text-[#2d1810]">Recent Badges</p>
-              <Link href="/badges">
-                <span className="text-xs text-[#654633] font-semibold cursor-pointer">View All →</span>
-              </Link>
+              <button onClick={() => navigate("/badges")} className="text-xs text-[#654633] font-semibold cursor-pointer hover:underline">
+                View All →
+              </button>
             </div>
             <div className="flex gap-2 flex-wrap">
               {user.badges.slice(0, 3).map((b, i) => (
@@ -106,23 +107,25 @@ export default function Dashboard() {
           {lessons.map((lesson) => {
             const done = lesson.modules.filter((m) => user.completedModules.includes(m.id)).length;
             return (
-              <Link key={lesson.id} href={`/lesson/${lesson.id}/module/${lesson.modules[0].id}`}>
-                <div className="bg-white rounded-2xl p-4 border border-[#F8E5E5] shadow-sm flex items-center justify-between cursor-pointer hover:shadow-md transition-shadow">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
-                      style={{ backgroundColor: lesson.number === 1 ? "#FEDEE9" : lesson.number === 2 ? "#EAEAF4" : "#F8E5E5" }}
-                    >
-                      {lesson.icon}
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-[#2d1810]">{lesson.title}</p>
-                      <p className="text-xs text-[#a08070]">{done}/{lesson.modules.length} modules</p>
-                    </div>
+              <div
+                key={lesson.id}
+                onClick={() => navigate(`/lesson/${lesson.id}/module/${lesson.modules[0].id}`)}
+                className="bg-white rounded-2xl p-4 border border-[#F8E5E5] shadow-sm flex items-center justify-between cursor-pointer hover:shadow-md transition-shadow"
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
+                    style={{ backgroundColor: lesson.number === 1 ? "#FEDEE9" : lesson.number === 2 ? "#EAEAF4" : "#F8E5E5" }}
+                  >
+                    {lesson.icon}
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#c0a090]" />
+                  <div>
+                    <p className="text-sm font-semibold text-[#2d1810]">{lesson.title}</p>
+                    <p className="text-xs text-[#a08070]">{done}/{lesson.modules.length} modules</p>
+                  </div>
                 </div>
-              </Link>
+                <ChevronRight className="w-4 h-4 text-[#c0a090]" />
+              </div>
             );
           })}
         </div>
@@ -134,11 +137,12 @@ export default function Dashboard() {
               <p className="text-2xl font-extrabold">🪙 {user.finCoins}</p>
               <p className="text-xs text-[#d4b098] mt-0.5">FinCoins available</p>
             </div>
-            <Link href="/simulator">
-              <button className="bg-[#FFB98D] text-[#3d2010] font-bold text-xs px-4 py-2 rounded-xl hover:bg-[#ffa870] transition-colors">
-                Simulator →
-              </button>
-            </Link>
+            <button
+              onClick={() => navigate("/simulator")}
+              className="bg-[#FFB98D] text-[#3d2010] font-bold text-xs px-4 py-2 rounded-xl hover:bg-[#ffa870] transition-colors"
+            >
+              Simulator →
+            </button>
           </div>
         </div>
 

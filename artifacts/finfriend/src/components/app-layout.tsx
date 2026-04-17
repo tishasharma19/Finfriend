@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
-import { Link, useLocation } from "wouter";
+import { useLocation } from "wouter";
 import { useAuth } from "@/context/auth";
-import { Flame, Coins, Zap, BookOpen, TrendingUp, MapPin, Award, User, Home } from "lucide-react";
+import { BookOpen, TrendingUp, MapPin, Award, User, Home } from "lucide-react";
 
 const navItems = [
   { href: "/dashboard", icon: Home, label: "Home" },
@@ -19,20 +19,21 @@ interface Props {
 
 export function AppLayout({ children, noPadding }: Props) {
   const { user } = useAuth();
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
 
   return (
     <div className="min-h-screen bg-[#F5EFE6] flex flex-col">
       <div className="flex flex-1 max-w-[1400px] mx-auto w-full">
         <aside className="hidden lg:flex flex-col w-64 shrink-0 sticky top-0 h-screen pt-6 pb-6 px-4 border-r border-[#F0E8DC] bg-[#FAF5EE]/70">
-          <Link href="/">
-            <button className="flex items-center gap-2.5 mb-8 group">
-              <div className="w-9 h-9 bg-[#654633] rounded-xl flex items-center justify-center group-hover:bg-[#533827] transition-colors">
-                <span className="text-[#FAF5EE] font-extrabold text-sm tracking-tight">FF</span>
-              </div>
-              <span className="font-bold text-[#2d1810] text-lg group-hover:text-[#654633] transition-colors">FinFriend</span>
-            </button>
-          </Link>
+          <button
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2.5 mb-8 group text-left"
+          >
+            <div className="w-9 h-9 bg-[#654633] rounded-xl flex items-center justify-center group-hover:bg-[#533827] transition-colors">
+              <span className="text-[#FAF5EE] font-extrabold text-sm tracking-tight">FF</span>
+            </div>
+            <span className="font-bold text-[#2d1810] text-lg group-hover:text-[#654633] transition-colors">FinFriend</span>
+          </button>
 
           {user && (
             <div className="bg-white rounded-2xl border border-[#F8E5E5] p-4 mb-6">
@@ -66,16 +67,18 @@ export function AppLayout({ children, noPadding }: Props) {
             {navItems.map(({ href, icon: Icon, label }) => {
               const active = location === href || location.startsWith(href + "/");
               return (
-                <Link key={href} href={href}>
-                  <div className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                <button
+                  key={href}
+                  onClick={() => navigate(href)}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors text-left ${
                     active
                       ? "bg-[#654633] text-[#FAF5EE]"
                       : "text-[#6a4a3a] hover:bg-[#F8E5E5] hover:text-[#2d1810]"
-                  }`}>
-                    <Icon className="w-4 h-4 shrink-0" />
-                    {label}
-                  </div>
-                </Link>
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {label}
+                </button>
               );
             })}
           </nav>
@@ -91,14 +94,15 @@ export function AppLayout({ children, noPadding }: Props) {
 
         <main className={`flex-1 min-w-0 ${noPadding ? "" : "pb-24 lg:pb-8"}`}>
           <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-[#FAF5EE]/90 backdrop-blur-md border-b border-[#F0E8DC] h-14 flex items-center px-4">
-            <Link href="/">
-              <button className="flex items-center gap-2 group">
-                <div className="w-7 h-7 bg-[#654633] rounded-lg flex items-center justify-center">
-                  <span className="text-[#FAF5EE] font-extrabold text-[10px]">FF</span>
-                </div>
-                <span className="font-bold text-[#2d1810] text-sm">FinFriend</span>
-              </button>
-            </Link>
+            <button
+              onClick={() => navigate("/")}
+              className="flex items-center gap-2 group"
+            >
+              <div className="w-7 h-7 bg-[#654633] rounded-lg flex items-center justify-center">
+                <span className="text-[#FAF5EE] font-extrabold text-[10px]">FF</span>
+              </div>
+              <span className="font-bold text-[#2d1810] text-sm">FinFriend</span>
+            </button>
           </div>
           <div className="lg:hidden h-14" />
           {children}

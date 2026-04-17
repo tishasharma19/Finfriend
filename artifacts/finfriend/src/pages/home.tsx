@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 import { ArrowRight, BookOpen, TrendingUp, Star, Zap, Users, Globe, Award, MapPin, Shield } from "lucide-react";
 
 const testimonials = [
@@ -17,34 +17,35 @@ const features = [
 ];
 
 export default function Home() {
+  const [, navigate] = useLocation();
   return (
     <div className="min-h-screen bg-[#F5EFE6] overflow-x-hidden">
       <header className="sticky top-0 z-40 bg-[#FAF5EE]/90 backdrop-blur-md border-b border-[#F0E8DC]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-3 flex items-center justify-between">
-          <Link href="/">
-            <button className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-xl bg-[#654633] flex items-center justify-center group-hover:bg-[#533827] transition-colors">
-                <span className="text-white font-bold text-xs">FF</span>
-              </div>
-              <span className="font-bold text-[#654633] text-lg tracking-tight">FinFriend</span>
-            </button>
-          </Link>
+          <button onClick={() => navigate("/")} className="flex items-center gap-2.5 group">
+            <div className="w-8 h-8 rounded-xl bg-[#654633] flex items-center justify-center group-hover:bg-[#533827] transition-colors">
+              <span className="text-white font-bold text-xs">FF</span>
+            </div>
+            <span className="font-bold text-[#654633] text-lg tracking-tight">FinFriend</span>
+          </button>
           <nav className="hidden md:flex items-center gap-6 text-sm text-[#a08070]">
-            <Link href="/testimonials"><span className="hover:text-[#654633] cursor-pointer font-medium transition-colors">Community</span></Link>
-            <Link href="/advice"><span className="hover:text-[#654633] cursor-pointer font-medium transition-colors">Advice</span></Link>
-            <Link href="/find-atm"><span className="hover:text-[#654633] cursor-pointer font-medium transition-colors">Find ATMs</span></Link>
+            <button onClick={() => navigate("/testimonials")} className="hover:text-[#654633] font-medium transition-colors">Community</button>
+            <button onClick={() => navigate("/advice")} className="hover:text-[#654633] font-medium transition-colors">Advice</button>
+            <button onClick={() => navigate("/find-atm")} className="hover:text-[#654633] font-medium transition-colors">Find ATMs</button>
           </nav>
           <div className="flex items-center gap-2">
-            <Link href="/login">
-              <button className="text-sm text-[#654633] font-medium px-4 py-2 rounded-xl hover:bg-[#F8E5E5] transition-colors">
-                Log In
-              </button>
-            </Link>
-            <Link href="/signup">
-              <button className="text-sm bg-[#654633] text-[#FAF5EE] font-semibold px-4 py-2 rounded-xl hover:bg-[#533827] transition-colors">
-                Get Started
-              </button>
-            </Link>
+            <button
+              onClick={() => navigate("/login")}
+              className="text-sm text-[#654633] font-medium px-4 py-2 rounded-xl hover:bg-[#F8E5E5] transition-colors"
+            >
+              Log In
+            </button>
+            <button
+              onClick={() => navigate("/signup")}
+              className="text-sm bg-[#654633] text-[#FAF5EE] font-semibold px-4 py-2 rounded-xl hover:bg-[#533827] transition-colors"
+            >
+              Get Started
+            </button>
           </div>
         </div>
       </header>
@@ -63,16 +64,18 @@ export default function Home() {
               Master personal finance through lessons, quizzes, and real-world simulations — designed for beginners, built for everyone.
             </p>
             <div className="flex flex-wrap gap-3 mb-8">
-              <Link href="/signup">
-                <button className="flex items-center gap-2 bg-[#654633] text-[#FAF5EE] font-semibold px-7 py-3.5 rounded-2xl hover:bg-[#533827] transition-all shadow-md text-sm">
-                  Get Started for Free <ArrowRight className="w-4 h-4" />
-                </button>
-              </Link>
-              <Link href="/testimonials">
-                <button className="flex items-center gap-2 bg-white border border-[#F8E5E5] text-[#654633] font-semibold px-7 py-3.5 rounded-2xl hover:bg-[#FAF5EE] transition-colors text-sm">
-                  See How It Works
-                </button>
-              </Link>
+              <button
+                onClick={() => navigate("/signup")}
+                className="flex items-center gap-2 bg-[#654633] text-[#FAF5EE] font-semibold px-7 py-3.5 rounded-2xl hover:bg-[#533827] transition-all shadow-md text-sm"
+              >
+                Get Started for Free <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => navigate("/testimonials")}
+                className="flex items-center gap-2 bg-white border border-[#F8E5E5] text-[#654633] font-semibold px-7 py-3.5 rounded-2xl hover:bg-[#FAF5EE] transition-colors text-sm"
+              >
+                See How It Works
+              </button>
             </div>
             <div className="flex flex-wrap items-center gap-6 text-sm text-[#a08070]">
               <div className="flex items-center gap-1.5"><Users className="w-4 h-4" /> 50K+ Learners</div>
@@ -141,9 +144,12 @@ export default function Home() {
           ))}
         </div>
         <div className="text-center mt-5">
-          <Link href="/testimonials">
-            <button className="text-sm text-[#654633] font-semibold underline hover:text-[#533827] transition-colors">View All Stories →</button>
-          </Link>
+          <button
+            onClick={() => navigate("/testimonials")}
+            className="text-sm text-[#654633] font-semibold underline hover:text-[#533827] transition-colors"
+          >
+            View All Stories →
+          </button>
         </div>
       </section>
 
@@ -151,11 +157,12 @@ export default function Home() {
         <div className="bg-[#654633] rounded-3xl p-8 lg:p-12 text-center text-[#FAF5EE]">
           <h2 className="text-2xl lg:text-3xl font-bold mb-2">Start Your Journey Today</h2>
           <p className="text-[#d4b098] text-sm lg:text-base mb-6 max-w-lg mx-auto">Join thousands of learners building financial confidence — completely free.</p>
-          <Link href="/signup">
-            <button className="bg-[#FFB98D] text-[#3d2010] font-bold px-8 py-3.5 rounded-2xl hover:bg-[#ffa870] transition-colors text-sm">
-              Create Free Account →
-            </button>
-          </Link>
+          <button
+            onClick={() => navigate("/signup")}
+            className="bg-[#FFB98D] text-[#3d2010] font-bold px-8 py-3.5 rounded-2xl hover:bg-[#ffa870] transition-colors text-sm"
+          >
+            Create Free Account →
+          </button>
         </div>
       </section>
 
@@ -168,8 +175,8 @@ export default function Home() {
             <span className="font-bold text-[#654633] text-sm">FinFriend</span>
           </div>
           <div className="flex flex-wrap justify-center gap-5 text-sm text-[#a08070]">
-            <Link href="/testimonials"><span className="hover:text-[#654633] cursor-pointer transition-colors">Community</span></Link>
-            <Link href="/advice"><span className="hover:text-[#654633] cursor-pointer transition-colors">Financial Advice</span></Link>
+            <button onClick={() => navigate("/testimonials")} className="hover:text-[#654633] cursor-pointer transition-colors">Community</button>
+            <button onClick={() => navigate("/advice")} className="hover:text-[#654633] cursor-pointer transition-colors">Financial Advice</button>
             <span className="hover:text-[#654633] cursor-pointer transition-colors">Privacy Policy</span>
             <span className="hover:text-[#654633] cursor-pointer transition-colors">Accessibility</span>
           </div>

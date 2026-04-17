@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 import { Star, ArrowLeft, Send } from "lucide-react";
 
 const testimonialData = [
@@ -19,6 +19,7 @@ const levelColors: Record<string, string> = {
 };
 
 export default function Testimonials() {
+  const [, navigate] = useLocation();
   const [filterLevel, setFilterLevel] = useState("All");
   const [filterAge, setFilterAge] = useState("All");
   const [showForm, setShowForm] = useState(false);
@@ -37,11 +38,9 @@ export default function Testimonials() {
   return (
     <div className="min-h-screen bg-[#F5EFE6] pb-10">
       <div className="max-w-2xl mx-auto px-4 pt-6">
-        <Link href="/">
-          <button className="flex items-center gap-2 text-sm text-[#a08070] hover:text-[#654633] mb-5 transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back to Home
-          </button>
-        </Link>
+        <button onClick={() => navigate("/")} className="flex items-center gap-2 text-sm text-[#a08070] hover:text-[#654633] mb-5 transition-colors">
+          <ArrowLeft className="w-4 h-4" /> Back to Home
+        </button>
 
         <h1 className="text-2xl font-bold text-[#2d1810] mb-1">Community Stories</h1>
         <p className="text-sm text-[#a08070] mb-5">Real stories from real learners around the world</p>

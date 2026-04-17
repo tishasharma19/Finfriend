@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, Link, useLocation } from "wouter";
+import { useParams, useLocation } from "wouter";
 import { lessons } from "@/data/curriculum";
 import { useAuth } from "@/context/auth";
 import { AppLayout } from "@/components/app-layout";
@@ -25,7 +25,7 @@ export default function ModuleQuiz() {
   if (!lesson || !mod) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F5EFE6]">
-        <Link href="/learning-hub"><span className="text-[#654633] underline cursor-pointer">Back to Learning Hub</span></Link>
+        <button onClick={() => navigate("/learning-hub")} className="text-[#654633] underline cursor-pointer">Back to Learning Hub</button>
       </div>
     );
   }
@@ -142,11 +142,12 @@ export default function ModuleQuiz() {
   return (
     <AppLayout>
       <div className="max-w-2xl mx-auto px-4 lg:px-8 pt-4 lg:pt-8">
-        <Link href={`/lesson/${lessonId}/module/${moduleId}`}>
-          <button className="flex items-center gap-2 text-sm text-[#a08070] hover:text-[#654633] transition-colors mb-4">
-            <ArrowLeft className="w-4 h-4" /> Back to Module
-          </button>
-        </Link>
+        <button
+          onClick={() => navigate(`/lesson/${lessonId}/module/${moduleId}`)}
+          className="flex items-center gap-2 text-sm text-[#a08070] hover:text-[#654633] transition-colors mb-4"
+        >
+          <ArrowLeft className="w-4 h-4" /> Back to Module
+        </button>
 
         <div className="flex items-center gap-2 text-xs text-[#a08070] mb-1">
           <span className="font-semibold text-[#654633]">{lesson.icon} {lesson.title}</span>

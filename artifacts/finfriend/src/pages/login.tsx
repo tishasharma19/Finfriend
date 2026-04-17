@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "wouter";
+import { useLocation } from "wouter";
 import { useAuth } from "@/context/auth";
 import { Eye, EyeOff, ArrowLeft } from "lucide-react";
 
@@ -21,11 +21,9 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-[#F5EFE6] flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
-        <Link href="/">
-          <button className="flex items-center gap-2 text-sm text-[#a08070] hover:text-[#654633] mb-6 transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back
-          </button>
-        </Link>
+        <button onClick={() => navigate("/")} className="flex items-center gap-2 text-sm text-[#a08070] hover:text-[#654633] mb-6 transition-colors">
+          <ArrowLeft className="w-4 h-4" /> Back
+        </button>
         <div className="text-center mb-7">
           <div className="w-12 h-12 bg-[#654633] rounded-2xl flex items-center justify-center mx-auto mb-3">
             <span className="text-white font-bold text-lg">FF</span>
@@ -86,9 +84,7 @@ export default function Login() {
 
         <p className="text-center text-sm text-[#a08070] mt-5">
           Don't have an account?{" "}
-          <Link href="/signup">
-            <span className="text-[#654633] font-semibold cursor-pointer hover:underline">Sign Up</span>
-          </Link>
+          <button onClick={() => navigate("/signup")} className="text-[#654633] font-semibold hover:underline">Sign Up</button>
         </p>
       </div>
     </div>
