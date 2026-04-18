@@ -36,10 +36,7 @@ export default function Home() {
       <header className="sticky top-0 z-40 bg-[#FAF5EE]/90 backdrop-blur-md border-b border-[#F0E8DC]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-3 flex items-center justify-between">
           <button onClick={() => navigate("/")} className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-xl bg-[#654633] flex items-center justify-center group-hover:bg-[#533827] transition-colors">
-              <span className="text-white font-bold text-xs">FF</span>
-            </div>
-            <span className="font-bold text-[#654633] text-lg tracking-tight">FinFriend</span>
+            <img src="/logo.png" alt="FinFriend" className="h-9 w-auto" />
           </button>
           <nav className="hidden md:flex items-center gap-6 text-sm text-[#a08070]">
             <button onClick={() => navigate("/testimonials")} className="hover:text-[#654633] font-medium transition-colors">Community</button>

@@ -29,10 +29,7 @@ export function AppLayout({ children, noPadding }: Props) {
             onClick={() => navigate("/")}
             className="flex items-center gap-2.5 mb-8 group text-left"
           >
-            <div className="w-9 h-9 bg-[#654633] rounded-xl flex items-center justify-center group-hover:bg-[#533827] transition-colors">
-              <span className="text-[#FAF5EE] font-extrabold text-sm tracking-tight">FF</span>
-            </div>
-            <span className="font-bold text-[#2d1810] text-lg group-hover:text-[#654633] transition-colors">FinFriend</span>
+            <img src="/logo.png" alt="FinFriend" className="h-9 w-auto" />
           </button>
 
           {user && (
@@ -98,10 +95,7 @@ export function AppLayout({ children, noPadding }: Props) {
               onClick={() => navigate("/")}
               className="flex items-center gap-2 group"
             >
-              <div className="w-7 h-7 bg-[#654633] rounded-lg flex items-center justify-center">
-                <span className="text-[#FAF5EE] font-extrabold text-[10px]">FF</span>
-              </div>
-              <span className="font-bold text-[#2d1810] text-sm">FinFriend</span>
+              <img src="/logo.png" alt="FinFriend" className="h-8 w-auto" />
             </button>
           </div>
           <div className="lg:hidden h-14" />
