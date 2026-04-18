@@ -29,7 +29,7 @@ export function AppLayout({ children, noPadding }: Props) {
             onClick={() => navigate("/")}
             className="flex items-center gap-2.5 mb-8 group text-left"
           >
-            <img src="/logo.png" alt="FinFriend" className="h-12 w-auto" />
+            <img src="/logo.png" alt="FinFriend" className="h-24 w-auto" />
           </button>
 
           {user && (
@@ -95,7 +95,7 @@ export function AppLayout({ children, noPadding }: Props) {
               onClick={() => navigate("/")}
               className="flex items-center gap-2 group"
             >
-              <img src="/logo.png" alt="FinFriend" className="h-11 w-auto" />
+              <img src="/logo.png" alt="FinFriend" className="h-20 w-auto" />
             </button>
           </div>
           <div className="lg:hidden h-14" />
