@@ -6,7 +6,7 @@ export function Header() {
       <div className="max-w-6xl mx-auto px-4 h-14 flex items-center">
         <Link href="/">
           <button className="flex items-center group">
-            <img src="/logo.png" alt="FinFriend" className="h-9 w-auto" />
+            <img src="/logo.png" alt="FinFriend" className="h-12 w-auto" />
           </button>
         </Link>
       </div>
